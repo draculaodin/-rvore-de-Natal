@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arvore De Natal Pinheiro Verde Grande 180cm 814 Galhos Cheia Verde-escuro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #ededed; color: #333; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        main { flex-grow: 1; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+        .card { background-color: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+        .promo-image-in-description { max-width: 100%; border-radius: 8px; margin: 20px auto; display: block; }
+        .main-header { background-color: #fff159; padding: 10px 0; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .main-header .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .main-header .logo-link { line-height: 0; }
+        .main-header .logo { height: 34px; }
+        .main-header .search-bar { flex-grow: 1; display: flex; }
+        .search-bar input { width: 100%; padding: 10px; border: none; border-radius: 4px 0 0 4px; }
+        .search-bar button { padding: 0 15px; border: none; background-color: #fff; border-left: 1px solid #eee; cursor: pointer; border-radius: 0 4px 4px 0; }
+        .header-promo-img { height: 39px; }
+        .header-cart { font-size: 20px; }
+        
+        .product-main-card { display: flex; flex-wrap: wrap; gap: 24px; }
+        .gallery-container { flex: 1.5; /* CORREÇÃO: Removido min-width */ }
+        .purchase-container { flex: 1; min-width: 300px; }
+        
+        .product-gallery { text-align: center; }
+        .product-gallery .main-image img {
+            max-width: 100%; /* Garante que a imagem não ultrapasse o contêiner */
+            height: auto;
+            display: block; /* Remove espaços extras abaixo da imagem */
+            margin: 0 auto;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .thumbnail-strip { display: flex; gap: 10px; margin-top: 10px; justify-content: flex-start; flex-wrap: wrap; }
+        .thumbnail-img { width: 50px; height: 50px; object-fit: cover; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; transition: border-color 0.2s; }
+        .thumbnail-img:hover, .thumbnail-img.active-thumb { border-color: #3483fa; }
+        
+        .product-intro .sales-info { font-size: 14px; color: #666; } .product-intro h1 { font-size: 22px; font-weight: 600; margin: 8px 0; line-height: 1.2; } .rating { font-size: 14px; color: #3483fa; margin-left: 8px; } .tag-wrapper { margin-top: 8px; } .tag-wrapper .tag { font-size: 12px; padding: 4px 8px; border-radius: 4px; font-weight: 600; color: #ff7733; background-color: rgba(255, 119, 51, 0.1); } .tag-wrapper .tag i { margin-right: 4px; }
+        .pricing-section { margin-top: 24px; padding-top: 24px; border-top: 1px solid #eee; } .old-price { text-decoration: line-through; color: #999; font-size: 16px; } .current-price { display: flex; align-items: center; gap: 10px; } .current-price h2 { font-size: 36px; font-weight: 400; } .discount { font-size: 20px; color: #00a650; font-weight: 600; } .installments { color: #00a650; font-size: 16px; margin-top: 4px; display: block; } .info-block { display: flex; gap: 12px; margin-top: 24px; } .info-block i { font-size: 20px; color: #00a650; margin-top: 3px; } .info-block-text a { color: #3483fa; text-decoration: none; font-size: 14px; } .info-block-text a:hover { text-decoration: underline; } .info-block-text p { margin: 0; } .info-block-text .main-text { font-size: 16px; font-weight: 600; } .info-block-text .secondary-text { color: #666; } .stock-info { margin-top: 24px; } .quantity-control-wrapper p { font-size: 14px; color: #666; margin-bottom: 8px; } .quantity-control { display: flex; align-items: center; gap: 10px; } .quantity-btn { width: 32px; height: 32px; border: 1px solid #3483fa; background-color: #fff; color: #3483fa; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; } .quantity-btn:disabled { border-color: #ddd; color: #ddd; cursor: not-allowed; } #quantity-input { width: 50px; height: 32px; text-align: center; font-size: 16px; border: 1px solid #ddd; border-radius: 6px; } .action-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; } .btn-buy, .btn-add-to-cart { padding: 14px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: 600; } .btn-buy { background-color: #3483fa; color: #fff; } .btn-add-to-cart { background-color: rgba(52, 131, 250, 0.1); color: #3483fa; } .trust-signals { margin-top: 24px; font-size: 14px; color: #666; } .trust-signals p { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; } .trust-signals i { font-size: 16px; color: #999; }
+        
+        .page-secondary-content { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+        @media (min-width: 1024px) { .page-secondary-content { grid-template-columns: 2.5fr 1fr; } }
+        .content-column { display: flex; flex-direction: column; gap: 20px; }
+        .section-title { font-size: 24px; font-weight: 400; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #eee; } .product-description ul { list-style: none; padding-left: 0; } .product-description li { padding-left: 1.5em; position: relative; margin-bottom: 1em; line-height: 1.6;} .product-description li::before { content: '✅'; position: absolute; left: 0; color: #00a650; } .product-description li.bonus::before { content: '🎁'; }
+        .review-item { border-top: 1px solid #f0f0f0; padding: 24px 0; } .review-rating .fa-star { color: #3483fa; } .review-date { float: right; color: #999; font-size: 14px; }
+        .seller-info-card .location { font-size: 14px; color: #666; } .seller-info-card .reputation-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #00a650; margin-top: 16px; } .seller-info-card .seller-link { margin-top: 16px; display: block; color: #3483fa; text-decoration: none; font-size: 14px; }
+        
+        .main-footer { background-color: #fff; padding: 40px 0 20px 0; border-top: 1px solid #ddd; margin-top: 40px; } .footer-bottom { text-align: center; } .footer-bottom p { font-size: 14px; color: #333; margin-bottom: 8px; } .footer-bottom .footer-legal { font-size: 11px; color: #999; }
+        #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; } #loader-overlay.visible { opacity: 1; visibility: visible; } .spinner { border: 6px solid #f3f3f3; border-top: 6px solid #3483fa; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        @media (max-width: 900px) {
+            .product-intro-desktop { display: none; }
+            .product-intro-mobile { display: block; margin-bottom: 16px; }
+            .product-main-card { flex-direction: column; }
+            .thumbnail-strip { justify-content: center; }
+            .page-secondary-content { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) { .main-header .search-bar, .header-promo-img { display: none; } .card { padding: 16px; } h1 { font-size: 20px; } .current-price h2 { font-size: 32px; } }
+    </style>
+</head>
+<body>
+    <header class="main-header"><div class="container"><a href="#" class="logo-link"><img src="https://upload.wikimedia.org/wikipedia/pt/0/04/Logotipo_MercadoLivre.png" alt="Logo Mercado Livre" class="logo"></a><div class="search-bar"><input type="text" placeholder="Buscar produtos, marcas e muito mais..."><button><i class="fas fa-search"></i></button></div><img src="https://http2.mlstatic.com/D_NQ_813661-MLA85448244310_062025-OO.webp" alt="Promoção Disney+ e Star+" class="header-promo-img"><div class="header-cart"><i class="fas fa-shopping-cart"></i></div></div></header>
+    <main class="container">
+        <div class="product-intro-mobile">
+           <main style='background-color:#ffffff;'>
+	<div style='margin:15px 16px 0 16px;flex-grow:1;display:flex;align-items:center;'>
+		<span style='font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.55);'>Novo | +9000 vendidos</span>
+		<span style='margin:0 0 0 auto;font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.9);'>4.8 <span style='color:#3483fa;'>★★★★★</span></span></span>
+	</div>
+
+	<div style='margin:10px 16px 0 16px;flex-grow:1;display:flex;align-items:center;word-break:break-word;'>
+		<span style='font-family:proximaNovaRegular;font-size:18px;font-weight:400;color:rgba(0,0,0,.9);line-height:1.18;'>Arvore De Natal Pinheiro Verde Grande 180cm 814 Galhos Cheia Verde-escuro </span>
+	</div>
+
+	<div style='margin:10px 0 0 16px;width:max-content;padding:2px 5px;display:flex;align-items:center;background-color:#f73;opacity:.9;border-radius:3px;'>
+		<span style='margin:0 auto;font-family:proximaNovaRegular;font-size:10px;font-weight:600;color:#ffffff;letter-spacing:.3px;'>MAIS VENDIDO</span>
+	</div>
+        <div class="card product-main-card">
+            <div class="gallery-container">
+                 <div class="product-gallery">
+                    <div class="main-image"><img id="main-product-image" src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.16_eb107114.jpg" alt="Smartphone Motorola Moto g05 - 128GB 12GB 4GB RAM 8GB Ram"></div>
+                    <div class="thumbnail-strip">
+                        <img class="thumbnail-img active-thumb" src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.16_eb107114.jpg" alt="Thumbnail - Detalhe">
+                        <img class="thumbnail-img active-thumb" src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.16_5c7a899b.jpg" alt="Thumbnail - Detalhe">
+                        <img class="thumbnail-img" src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.16_38510dad.jpg" alt="Thumbnail - Detalhe">
+                        <img class="thumbnail-img" src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.15_9999b65f.jpg" alt="Thumbnail - Detalhe">
+                    </div>
+                </div>
+            </div>
+            <div class="purchase-container">
+                <div class="product-intro-desktop">
+                    <h1><span class="rating"><i></i></span></h1>
+                    <div class="tag-wrapper"><span class=><i></i></span></div>
+                </div>
+                <div class="pricing-section">
+                    <span class="old-price">R$ 299,98</span>
+                    <div class="current-price"><h2>R$ 149,99</h2><span class="discount">50% OFF</span></div>
+                    <span class="installments">no <strong>PIX</strong></span>
+                </div>
+                <div class="info-block">
+                    <div style='margin:auto 0 0 0;width:max-content;height:max-content;padding:2px 5px;display:flex;align-items:center;background-color:#3483fa;opacity:.9;border-radius:3px;'>
+				<span style='margin:0 auto;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:#ffffff;letter-spacing:.3px;'>OFERTA DO DIA</span>
+			</div>
+		</div>
+
+		<span style='margin:25px 0 0 0;display:block;font-family:proximaNovaRegular;font-size:16px;font-weight:800;color:#00a650;'>Chegará grátis Amanhã</span>
+		<span style='margin-top:5px;display:block;font-family:proximaNovaRegular;font-weight:400;font-size:14px;color:rgba(0,0,0,.55);'>Saiba os prazos de entrega e as formas de envio.</span>
+		<span style='margin-top:5px;display:none;font-family:proximaNovaRegular;font-weight:400;font-size:14px;color:#3483fa;'>Mais formas de entrega</span>
+		
+		<div style='margin-top:25px;flex-grow:1;display:flex;align-items:center;'>
+			<div style='margin-right:10px;border-radius:4px;display:flex;width:44px;height:44px;background-color:#f5f5f5;position:relative;background-image:url("https://http2.mlstatic.com/D_NQ_NP_811998-MLA96384738828_102025-G.jpg");background-size:contain;background-repeat:no-repeat;background-position:center;'></div>
+			<div style='flex-grow:1;'>
+				<span style='display:block;font-family:proximaNovaRegular;font-weight:400;font-size:14px;color:rgba(0,0,0,.9);'>Loja Oficial <span style='color:#3483fa;'>LuvinCo </span><img decoding="async" src="https://http2.mlstatic.com/frontend-assets/vpp-frontend/cockade.svg" class="ui-pdp-icon ui-pdp-cockade-icon" alt="">
+				<span style='margin-top:5px;display:block;font-family:proximaNovaRegular;font-weight:400;font-size:14px;color:rgba(0,0,0,.9);'>+100mil vendas</span>
+			</div>
+		</div>
+		
+
+		<span style='margin-top:25px;display:block;font-family:proximaNovaRegular;font-weight:800;font-size:16px;color:rgba(0,0,0,.9);'>Estoque disponível</span>
+		<div style='width:max-content;display:flex;align-items:center;'>
+			<span style='display:block;font-family:proximaNovaRegular;font-weight:400;font-size:14px;color:rgba(0,0,0,.55);'>Armazenado e enviado pelo&nbsp;</span>
+			<img src='https://i.imgur.com/ulfGCun.png' style='max-height:18px;'>
+                </div>
+                <div class="stock-info">
+                    <div class="quantity-control-wrapper">
+                        <p>Quantidade:</p>
+                        <div class="quantity-control">
+                            <button class="quantity-btn" id="minus-btn" aria-label="Diminuir quantidade" disabled>-</button>
+                            <input type="text" id="quantity-input" value="1" readonly>
+                            <button class="quantity-btn" id="plus-btn" aria-label="Aumentar quantidade">+</button>
+                            <span style="margin-left: 8px; color: #666;">(Últimas unidades!)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons"><button class="btn-buy">Comprar agora</button><button class="btn-add-to-cart">Adicionar ao carrinho</button></div>
+                <div class="trust-signals"><p><i class="fas fa-shield-alt"></i><span><strong>Compra Garantida</strong>, receba o produto que está esperando ou devolvemos o dinheiro.</span></p></div>
+            </div>
+        </div>
+        <div class="page-secondary-content">
+            <div class="content-column">
+                <div class="card seller-info-card">
+                    <h3 class="section-title">Informações sobre o vendedor</h3>
+                    <div style='display:flex;align-items:center;width:max-content;'>
+			<div style='margin-right:10px;border-radius:4px;display:flex;width:44px;height:44px;background-color:#f5f5f5;position:relative;background-image:url("https://http2.mlstatic.com/D_NQ_NP_811998-MLA96384738828_102025-G.jpg");background-size:contain;background-repeat:no-repeat;background-position:center;'></div>
+			<div style='flex-grow:1;'>
+				<span style='display:block;font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.9);'>Loja Oficial</span>
+				<span style='display:block;font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'>LuvinCo <span class='nome_da_loja'></span></span> 
+			</div>
+		</div>
+		<div style='margin-top:20px;display:flex;width:max-content;'>
+			<img src='https://i.imgur.com/5sEOoUS.png' style='margin:4px 10px 0 0;max-height:16px;'>
+			<div style='flex-grow:1;'>
+				<span style='display:block;font-family:proximaNovaBold;font-size:16px;color:#00a650;'>MercadoLíder Platinum</span>
+				<span style='margin-top:5px;display:block;font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);opacity:.8;'>É um dos melhores do site!</span>
+			</div>
+		</div>
+
+		<div style='margin:20px 0;flex-grow:1;display:flex;align-items:center;'>
+			<div style='margin-right:5px;min-width:calc(20% - 4px);height:8px;background-color:#fff0f0;'></div>
+			<div style='margin-right:5px;min-width:calc(20% - 4px);height:8px;background-color:#fff5e8;'></div>
+			<div style='margin-right:5px;min-width:calc(20% - 4px);height:8px;background-color:#fffcda;'></div>
+			<div style='margin-right:5px;min-width:calc(20% - 4px);height:8px;background-color:#f1fdd7;'></div>
+			<div style='min-width:calc(20% - 4px);height:12px;background-color:#39b54a;'></div>
+		</div>
+
+		<div style='flex-grow:1;display:flex;align-items:center;'>
+			<div style='width:30%;text-align:center;'>
+				<span style='display:block;font-family:proximaNovaRegular;font-size:24px;color:rgba(0,0,0,.9);'>+100mil</span>
+				<span style='display:block;font-family:proximaNovaLight;font-size:12px;color:rgba(0,0,0,.9);'>Vendas nos últimos 365 dias</span>
+			</div>
+			<div style='margin:0 auto;width:1px;height:52px;background-color:rgba(0,0,0,.15);'></div>
+			<div style='width:30%;text-align:center;'>
+				<img src='https://i.imgur.com/KehaLNP.png' style='height:24px;'>
+				<span style='display:block;font-family:proximaNovaLight;font-size:12px;color:rgba(0,0,0,.9);'>Presta bom atendimento</span>
+			</div>
+			<div style='margin:0 auto;width:1px;height:52px;background-color:rgba(0,0,0,.15);'></div>
+			<div style='width:30%;text-align:center;'>
+				<img src='https://i.imgur.com/gxXo9SW.png' style='height:24px;'>
+				<span style='display:block;font-family:proximaNovaLight;font-size:12px;color:rgba(0,0,0,.9);'>Entrega os produtos dentro do prazo</span>
+			</div>
+		</div>
+                <div class="card">
+                  
+                </div>
+                    
+					<h3 class=>Descrição do Produto</h3>
+                    
+					<p>Transforme sua decoração natalina com esta linda Árvore de Natal Pinheiro Verde Grande de 1,80 metros. Com aparência cheia e natural, ela é perfeita para criar um ambiente aconchegante e festivo, proporcionando a base ideal para você soltar a imaginação e decorá-la com enfeites, luzes e laços ao seu gosto. Feita com material resistente e de alta qualidade, garante durabilidade para ser utilizada por muitos natais.</p>
+                    
+					<h4>FICHA TÉCNICA:</h4>
+                    
+					<p>Tipo: Árvore de Natal Pinheiro Verde (sem enfeites)</p>
+					<p>Altura: 1,80 metros</p>
+					<p>Quantidade de galhos: 814 galhos</p>
+					<p>Cor: Verde tradicional</p>
+					<p>Material: Estrutura em metal e galhos em PVC de alta qualidade</p>
+					<p>Montagem: Fácil de montar e desmontar</p>
+					<p>Base: Suporte resistente incluso</p>
+                    
+					<h4>CARACTERÍSTICAS:</h4>
+					
+					<p>Visual cheio e volumoso, proporcionando aspecto natural</p>
+					<p>Galhos flexíveis para melhor disposição dos enfeites</p>
+					<p>Estrutura firme e estável para maior segurança</p>
+					<p>Ideal para ambientes internos como salas, escritórios e espaços comerciais</p>
+					<p>Pode ser reutilizada por vários anos, garantindo economia e sustentabilidade</p>
+	
+                    <h4>Garantia de fábrica: 90 dias</h4>
+                    
+                    <img src="https://http2.mlstatic.com/D_NQ_NP_2X_901834-MLB95055578320_102025-F-arvore-natal-180cm-kit-completo-98-enfeites-pisca-pisca.webp" alt="Detalhes do Smartphone" class="promo-image-in-description">
+					<img src="https://http2.mlstatic.com/D_NQ_NP_2X_633247-MLB95055598506_102025-F-arvore-natal-180cm-kit-completo-98-enfeites-pisca-pisca.webp" alt="Detalhes do Smartphone" class="promo-image-in-description">
+             
+                                     
+                </div>
+                 <div id='' style='margin:0 ,;flex-grow:1;display:block;'>
+		<span style='margin:20px 0;display:block;font-family:proximaNovaRegular;font-size:20px;color:rgba(0,0,0,.9);'>Opiniões do produto</span>
+		<div style='margin-top:15px;flex-grow:1;height:max-content;display:flex;'>
+			<div style='width:50%;'>
+				<span style='display:block;font-family:proximaNovaBold;font-size:40px;color:#3483fa;'>4.8</span>	
+				<div style='margin-top:5px;width:100%;'>
+					<svg style='margin-right:5px;' aria-hidden="true" width="18.8" height="18" viewBox="0 0 10 10"><path fill="#3483FA" fill-rule="evenodd" d="M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z"></path></svg>
+					<svg style='margin-right:5px;' aria-hidden="true" width="18.8" height="18" viewBox="0 0 10 10"><path fill="#3483FA" fill-rule="evenodd" d="M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z"></path></svg>
+					<svg style='margin-right:5px;' aria-hidden="true" width="18.8" height="18" viewBox="0 0 10 10"><path fill="#3483FA" fill-rule="evenodd" d="M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z"></path></svg>
+					<svg style='margin-right:5px;' aria-hidden="true" width="18.8" height="18" viewBox="0 0 10 10"><path fill="#3483FA" fill-rule="evenodd" d="M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z"></path></svg>
+					<svg aria-hidden="true" width="18.8" height="18" viewBox="0 0 10 10"><g fill="none" fill-rule="evenodd"><path fill="transparent" d="M5.256 8L2.131 9.648l.597-3.49L.2 3.684l3.494-.509L5.256 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z" stoke-width="1" stroke="rgba(0, 0, 0, 0.25)" vector-effect="non-scaling-stroke"></path><path fill="#3483FA" d="M5.272 8.026L2.137 9.679l.6-3.502L.2 3.697l3.505-.51L5.272 0z" stoke-width="1" stroke="#3483FA" vector-effect="non-scaling-stroke"></path></g></svg>
+				</div>	
+				<span style='display:block;font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'> avaliações</span>	
+			</div>
+			<div style='width:50%;'>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<div style='flex-grow:1;'><style>.progress-bar5{border-radius:2.5px;height:4px;background-color:rgba(0,0,0,.1);display:flex;}.progress-bar5::before{border-radius:2.5px;content: "";width: 88%;background-color:rgba(0,0,0,.55);}</style><div class="progress-bar5" ></div></div>	
+					<div style='margin-left:10px;width:14px;text-align:center;'><span style='font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'>5</span></div><span style='margin-top:-3px;font-size:18px;color:rgba(0,0,0,.2);'>★</span>
+				</div>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<div style='flex-grow:1;'><style>.progress-bar4{border-radius:2.5px;height:4px;background-color:rgba(0,0,0,.1);display:flex;}.progress-bar4::before{border-radius:2.5px;content: "";width: 4%;background-color:rgba(0,0,0,.55);}</style><div class="progress-bar4" ></div></div>	
+					<div style='margin-left:10px;width:14px;text-align:center;'><span style='font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'>4</span></div><span style='margin-top:-3px;font-size:18px;color:rgba(0,0,0,.2);'>★</span>
+				</div>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<div style='flex-grow:1;'><style>.progress-bar3{border-radius:2.5px;height:4px;background-color:rgba(0,0,0,.1);display:flex;}.progress-bar3::before{border-radius:2.5px;content: "";width: 2%;background-color:rgba(0,0,0,.55);}</style><div class="progress-bar3" ></div></div>	
+					<div style='margin-left:10px;width:14px;text-align:center;'><span style='font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'>3</span></div><span style='margin-top:-3px;font-size:18px;color:rgba(0,0,0,.2);'>★</span>
+				</div>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<div style='flex-grow:1;'><style>.progress-bar2{border-radius:2.5px;height:4px;background-color:rgba(0,0,0,.1);display:flex;}.progress-bar2::before{border-radius:2.5px;content: "";width: 1%;background-color:rgba(0,0,0,.55);}</style><div class="progress-bar2" ></div></div>	
+					<div style='margin-left:10px;width:14px;text-align:center;'><span style='font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'>2</span></div><span style='margin-top:-3px;font-size:18px;color:rgba(0,0,0,.2);'>★</span>
+				</div>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<div style='flex-grow:1;'><style>.progress-bar1{border-radius:2.5px;height:4px;background-color:rgba(0,0,0,.1);display:flex;}.progress-bar1::before{border-radius:2.5px;content: "";width: 1%;background-color:rgba(0,0,0,.55);}</style><div class="progress-bar1" ></div></div>	
+					<div style='margin-left:10px;width:14px;text-align:center;'><span style='font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.55);'>1</span></div><span style='margin-top:-3px;font-size:18px;color:rgba(0,0,0,.2);'>★</span>
+				</div>
+			</div>
+		</div>
+		<div style='margin:20px 10px 0 10px;flex-grow:1;'>
+			
+					<div style='margin-bottom:10px;width:100%;display:flex;align-items:center;'>
+						<span style='display:block;font-family:proximaNovaRegular;font-size:14px;color:rgba(0,0,0,.9);'>Custo-benefício</span>	
+						<div style='margin:0 0 0 auto;width:max-content;'>
+							<svg style='margin-right:1px;' aria-hidden='true' width='15.8' height='15' viewBox='0 0 10 10'><path fill='#3483FA' fill-rule='evenodd' d='M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z'></path></svg>
+							<svg style='margin-right:1px;' aria-hidden='true' width='15.8' height='15' viewBox='0 0 10 10'><path fill='#3483FA' fill-rule='evenodd' d='M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z'></path></svg>
+							<svg style='margin-right:1px;' aria-hidden='true' width='15.8' height='15' viewBox='0 0 10 10'><path fill='#3483FA' fill-rule='evenodd' d='M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z'></path></svg>
+							<svg style='margin-right:1px;' aria-hidden='true' width='15.8' height='15' viewBox='0 0 10 10'><path fill='#3483FA' fill-rule='evenodd' d='M5.056 8L1.931 9.648l.597-3.49L0 3.684l3.494-.509L5.056 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z'></path></svg>
+							<svg aria-hidden='true' width='15.8' height='15' viewBox='0 0 10 10'><g fill='none' fill-rule='evenodd'><path fill='transparent' d='M5.256 8L2.131 9.648l.597-3.49L.2 3.684l3.494-.509L5.256 0l1.562 3.176 3.494.51-2.528 2.471.597 3.491z' stoke-width='1' stroke='rgba(0, 0, 0, 0.25)' vector-effect='non-scaling-stroke'></path><path fill='#3483FA' d='M5.272 8.026L2.137 9.679l.6-3.502L.2 3.697l3.505-.51L5.272 0z' stoke-width='1' stroke='#3483FA' vector-effect='non-scaling-stroke'></path></g></svg>
+						</div>
+					</div>		</div>
+
+		<span id='corForte' style='display:none;'>rgb(52, 131, 250)</span>
+	    <span id='corFraca' style='display:none;'>rgba(0, 0, 0, 0.55)</span>
+		<div style='margin:20px 0;width:100%;height:1px;background-color:rgba(0,0,0,.1);'></div>
+		
+			<div style='margin-bottom:10px;width:100%;'>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<span style='margin:0 auto 0 0;color:#3483fa;font-size:16px;'>★★★★★</span>
+					<span style='margin:0 0 0 auto;font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.55);'>12 de Novembro. 2025</span>		
+				</div>
+				<div style='margin-top:15px;max-width:100%;height:max-content;display:flex;align-items:center;flex-wrap:wrap;'>
+					<img src='https://http2.mlstatic.com/D_NQ_NP_2X_905214-MLA91865829221_092025-O.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'><img src='https://http2.mlstatic.com/D_NQ_NP_2X_864048-MLA91467840504_092025-O.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'>
+				</div>
+				<div style='margin-top:10px;width:100%;height:max-content;text-align:left;word-break:break-word;'>
+					<span style='font-family:proximaNovaRegular;font-size:16px;color:rgba(0,0,0,.9);'>Muito linda e cheia, gostei muito ❤️.</span>
+				</div>
+				<div style='margin-top:15px;width:100%;display:flex;'>
+                    <div id='botaoLike160' onclick='avaliação("160","374689152","like")' style='cursor:pointer;height:30px;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;border-radius:15px;'>
+                        <div style='margin:0 0 0 10px;width:30px;text-align:left;'> 
+                            <span class='corLike160' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>É útil</span>
+                        </div>
+                        <div style='margin:0;width:30px;text-align:center;'>
+                            <i class='material-icons' id='corLike160' style='margin-top:2px;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8dc;</i>
+                        </div>
+                        <div style='margin:0 10px 0 0;text-align:left;'> 
+                            <span id='likes160' class='corLike160' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>11</span>
+                        </div>
+                    </div>
+                    <div id='botaoUnlike160' onclick='avaliação("160","374689152","unlike")' style='cursor:pointer;margin-left:10px;width:30px;height:30px;border-radius:50%;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;text-align:center;'>
+                        <i class='material-icons' id='corUnlike160' style='margin:0 auto;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8db;</i>
+                        <span id='unlikes160' class='corUnlike160' style='display:none;'></span>
+                    </div>
+                </div>
+			</div>
+			<div style='display:block;margin:25px 0;width:100%;height:1px;background-color:rgba(0,0,0,.1);'></div>
+			<div style='margin-bottom:10px;width:100%;'>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<span style='margin:0 auto 0 0;color:#3483fa;font-size:16px;'>★★★★★</span>
+					<span style='margin:0 0 0 auto;font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.55);'>09 de Novembro. 2025</span>		
+				</div>
+				<div style='margin-top:15px;max-width:100%;height:max-content;display:flex;align-items:center;flex-wrap:wrap;'>
+					<img src='https://http2.mlstatic.com/D_NQ_NP_2X_806484-MLA96052225017_102025-F.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'>
+				</div>
+				<div style='margin-top:10px;width:100%;height:max-content;text-align:left;word-break:break-word;'>
+					<span style='font-family:proximaNovaRegular;font-size:16px;color:rgba(0,0,0,.9);'>Darei minha opinião bem sincera, gostei da árvore, porém esperava ela ser maior e um pouco mais cheia. Minha dica é, comprem festoes para fazer o enchimento, dará volume na árvore de vocês.</span>
+				</div>
+				<div style='margin-top:15px;width:100%;display:flex;'>
+                    <div id='botaoLike161' onclick='avaliação("161","374689152","like")' style='cursor:pointer;height:30px;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;border-radius:15px;'>
+                        <div style='margin:0 0 0 10px;width:30px;text-align:left;'> 
+                            <span class='corLike161' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>É útil</span>
+                        </div>
+                        <div style='margin:0;width:30px;text-align:center;'>
+                            <i class='material-icons' id='corLike161' style='margin-top:2px;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8dc;</i>
+                        </div>
+                        <div style='margin:0 10px 0 0;text-align:left;'> 
+                            <span id='likes161' class='corLike161' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>17</span>
+                        </div>
+                    </div>
+                    <div id='botaoUnlike161' onclick='avaliação("161","374689152","unlike")' style='cursor:pointer;margin-left:10px;width:30px;height:30px;border-radius:50%;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;text-align:center;'>
+                        <i class='material-icons' id='corUnlike161' style='margin:0 auto;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8db;</i>
+                        <span id='unlikes161' class='corUnlike161' style='display:none;'></span>
+                    </div>
+                </div>
+			</div>
+			<div style='display:block;margin:25px 0;width:100%;height:1px;background-color:rgba(0,0,0,.1);'></div>
+			<div style='margin-bottom:10px;width:100%;'>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<span style='margin:0 auto 0 0;color:#3483fa;font-size:16px;'>★★★★★</span>
+					<span style='margin:0 0 0 auto;font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.55);'>02 de Novembro. 2025</span>		
+				</div>
+				<div style='margin-top:15px;max-width:100%;height:max-content;display:flex;align-items:center;flex-wrap:wrap;'>
+					<img src='https://http2.mlstatic.com/D_NQ_NP_2X_953073-MLA94784631050_102025-F.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'>
+				</div>
+				<div style='margin-top:10px;width:100%;height:max-content;text-align:left;word-break:break-word;'>
+					<span style='font-family:proximaNovaRegular;font-size:16px;color:rgba(0,0,0,.9);'>Ótimo produto, árvore cheia e estruturada.</span>
+				</div>
+				<div style='margin-top:15px;width:100%;display:flex;'>
+                    <div id='botaoLike162' onclick='avaliação("162","374689152","like")' style='cursor:pointer;height:30px;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;border-radius:15px;'>
+                        <div style='margin:0 0 0 10px;width:30px;text-align:left;'> 
+                            <span class='corLike162' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>É útil</span>
+                        </div>
+                        <div style='margin:0;width:30px;text-align:center;'>
+                            <i class='material-icons' id='corLike162' style='margin-top:2px;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8dc;</i>
+                        </div>
+                        <div style='margin:0 10px 0 0;text-align:left;'> 
+                            <span id='likes162' class='corLike162' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>11</span>
+                        </div>
+                    </div>
+                    <div id='botaoUnlike162' onclick='avaliação("162","374689152","unlike")' style='cursor:pointer;margin-left:10px;width:30px;height:30px;border-radius:50%;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;text-align:center;'>
+                        <i class='material-icons' id='corUnlike162' style='margin:0 auto;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8db;</i>
+                        <span id='unlikes162' class='corUnlike162' style='display:none;'></span>
+                    </div>
+                </div>
+			</div>
+			<div style='display:block;margin:25px 0;width:100%;height:1px;background-color:rgba(0,0,0,.1);'></div>
+			<div style='margin-bottom:10px;width:100%;'>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<span style='margin:0 auto 0 0;color:#3483fa;font-size:16px;'>★★★★</span>
+					<span style='margin:0 0 0 auto;font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.55);'>29 de Outubro. 2025</span>		
+				</div>
+				<div style='margin-top:15px;max-width:100%;height:max-content;display:flex;align-items:center;flex-wrap:wrap;'>
+					<img src='https://http2.mlstatic.com/D_NQ_NP_2X_978878-MLA95973958928_102025-F.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'>
+				</div>
+				<div style='margin-top:10px;width:100%;height:max-content;text-align:left;word-break:break-word;'>
+					<span style='font-family:proximaNovaRegular;font-size:16px;color:rgba(0,0,0,.9);'>Muito linda bem grande fiquei satisfeito 😍😍😍😍.</span>
+				</div>
+				<div style='margin-top:15px;width:100%;display:flex;'>
+                    <div id='botaoLike163' onclick='avaliação("163","374689152","like")' style='cursor:pointer;height:30px;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;border-radius:15px;'>
+                        <div style='margin:0 0 0 10px;width:30px;text-align:left;'> 
+                            <span class='corLike163' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>É útil</span>
+                        </div>
+                        <div style='margin:0;width:30px;text-align:center;'>
+                            <i class='material-icons' id='corLike163' style='margin-top:2px;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8dc;</i>
+                        </div>
+                        <div style='margin:0 10px 0 0;text-align:left;'> 
+                            <span id='likes163' class='corLike163' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>7</span>
+                        </div>
+                    </div>
+                    <div id='botaoUnlike163' onclick='avaliação("163","374689152","unlike")' style='cursor:pointer;margin-left:10px;width:30px;height:30px;border-radius:50%;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;text-align:center;'>
+                        <i class='material-icons' id='corUnlike163' style='margin:0 auto;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8db;</i>
+                        <span id='unlikes163' class='corUnlike163' style='display:none;'></span>
+                    </div>
+                </div>
+			</div>
+			<div style='display:block;margin:25px 0;width:100%;height:1px;background-color:rgba(0,0,0,.1);'></div>
+			<div style='margin-bottom:10px;width:100%;'>
+				<div style='width:100%;display:flex;align-items:center;'>
+					<span style='margin:0 auto 0 0;color:#3483fa;font-size:16px;'>★★★★★</span>
+					<span style='margin:0 0 0 auto;font-family:proximaNovaRegular;font-size:12px;color:rgba(0,0,0,.55);'>27 de Outubro. 2025</span>		
+				</div>
+				<div style='margin-top:15px;max-width:100%;height:max-content;display:flex;align-items:center;flex-wrap:wrap;'>
+					<img src='https://http2.mlstatic.com/D_NQ_NP_2X_933440-MLA94344138806_102025-F.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'><img src='https://http2.mlstatic.com/D_NQ_NP_2X_623422-MLA94773828767_102025-F.webp' style='margin:0 10px 0 0;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:3px;'>
+				</div>
+				<div style='margin-top:10px;width:100%;height:max-content;text-align:left;word-break:break-word;'>
+					<span style='font-family:proximaNovaRegular;font-size:16px;color:rgba(0,0,0,.9);'>Ótimo, chegou rápido , gostei bastante. Cumpre oq promete.</span>
+				</div>
+				<div style='margin-top:15px;width:100%;display:flex;'>
+                    <div id='botaoLike164' onclick='avaliação("164","374689152","like")' style='cursor:pointer;height:30px;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;border-radius:15px;'>
+                        <div style='margin:0 0 0 10px;width:30px;text-align:left;'> 
+                            <span class='corLike164' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>É útil</span>
+                        </div>
+                        <div style='margin:0;width:30px;text-align:center;'>
+                            <i class='material-icons' id='corLike164' style='margin-top:2px;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8dc;</i>
+                        </div>
+                        <div style='margin:0 10px 0 0;text-align:left;'> 
+                            <span id='likes164' class='corLike164' style='display:block;font-family:proximaNovaRegular;font-size:12px;font-weight:600;color:rgba(0, 0, 0, 0.55);'>5</span>
+                        </div>
+                    </div>
+                    <div id='botaoUnlike164' onclick='avaliação("164","374689152","unlike")' style='cursor:pointer;margin-left:10px;width:30px;height:30px;border-radius:50%;border:solid 1px rgba(0, 0, 0, 0.55);display:flex;align-items:center;text-align:center;'>
+                        <i class='material-icons' id='corUnlike164' style='margin:0 auto;font-size:16px;color:rgba(0, 0, 0, 0.55);'>&#xe8db;</i>
+                        <span id='unlikes164' class='corUnlike164' style='display:none;'></span>
+                    </div>
+                </div>
+			</div>
+        </div>
+        
+    </main>
+    <footer class="main-footer"><div class="container"><div class="footer-bottom"><p>Copyright © 1999-2025 Ebazar.com.br LTDA.</p><p class="footer-legal">CNPJ n.º 03.007.331/0001-41 / Av. das Nações Unidas, nº 3.003, Bonfim, Osasco/SP - CEP 06233-903 - empresa do grupo Mercado Livre.</p></div></div></footer>
+    <div id="loader-overlay"><div class="spinner"></div></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { const buyButton = document.querySelector('.btn-buy'); const loader = document.getElementById('loader-overlay'); const quantityInput = document.getElementById('quantity-input'); if (buyButton) { buyButton.addEventListener('click', (event) => { event.preventDefault(); loader.classList.add('visible'); const selectedQuantity = quantityInput.value; setTimeout(() => { window.location.href = `summary.html?qty=${selectedQuantity}`; }, 1500); }); } const minusBtn = document.getElementById('minus-btn'); const plusBtn = document.getElementById('plus-btn'); const mainImage = document.getElementById('main-product-image'); const thumbnails = document.querySelectorAll('.thumbnail-img'); const stock = 50; plusBtn.addEventListener('click', () => { let qty = parseInt(quantityInput.value); if (qty < stock) quantityInput.value = qty + 1; minusBtn.disabled = (parseInt(quantityInput.value) <= 1); plusBtn.disabled = (parseInt(quantityInput.value) >= stock); }); minusBtn.addEventListener('click', () => { let qty = parseInt(quantityInput.value); if (qty > 1) quantityInput.value = qty - 1; minusBtn.disabled = (parseInt(quantityInput.value) <= 1); plusBtn.disabled = (parseInt(quantityInput.value) >= stock); }); thumbnails.forEach(thumb => { thumb.addEventListener('click', function() { mainImage.src = this.src; document.querySelector('.thumbnail-img.active-thumb').classList.remove('active-thumb'); this.classList.add('active-thumb'); }); }); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Informações de Envio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f5f5f5; color: #333; } .container { max-width: 1000px; margin: 0 auto; padding: 0 16px; } .card { background-color: #fff; border-radius: 8px; padding: 32px; margin-bottom: 20px; border: 1px solid #ddd; } .main-header { background-color: #fff159; padding: 10px 0; margin-bottom: 30px; } .main-header .container { display: flex; align-items: center; justify-content: space-between; } .main-header .logo-link { line-height: 0; } .main-header .logo { height: 34px; } .checkout-layout { display: flex; gap: 30px; align-items: flex-start; } .shipping-form { flex: 2; } .order-summary { flex: 1; position: sticky; top: 30px; } .shipping-form h1 { font-size: 24px; font-weight: 600; margin-bottom: 24px; } .form-group { margin-bottom: 20px; } .form-group label { display: block; font-size: 14px; color: #666; margin-bottom: 6px; } .form-group input { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; transition: border-color 0.2s, box-shadow 0.2s; } .form-group input:focus { border-color: #3483fa; outline: none; box-shadow: 0 0 0 2px rgba(52, 131, 250, 0.2); } .cep-link { font-size: 14px; color: #3483fa; text-decoration: none; display: block; margin-top: 8px; } .form-row { display: flex; gap: 20px; } .form-row .form-group { flex: 1; } .btn-continue { width: 100%; background-color: #3483fa; color: #fff; padding: 16px; border-radius: 6px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; } .input-error { border-color: #c62828 !important; } .error-message { display: none; background-color: #ffebee; color: #c62828; padding: 15px; border-radius: 6px; margin-bottom: 20px; font-size: 15px; border: 1px solid #ef9a9a; } .order-summary .card { padding: 24px; } .order-summary h2 { font-size: 18px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #eee; } .product-item { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; } .product-item img { width: 64px; height: 64px; border-radius: 6px; border: 1px solid #eee; } .product-item .info { font-size: 14px; } .product-item .info a { text-decoration: none; color: #333; } .product-item .info a:hover { color: #3483fa; } .seller-info { font-size: 12px; color: #666; padding-bottom: 10px; } .seller-info a { color: #3483fa; text-decoration: none; } .price-details p { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 12px; } .price-details .total { font-weight: 600; font-size: 18px; padding-top: 12px; border-top: 1px solid #eee; } .price-details .total span { color: #000; } .summary-trust { margin-top: 20px; font-size: 14px; color: #666; display: flex; align-items: center; gap: 8px; } .summary-trust i { color: #00a650; } .main-footer { padding: 40px 20px 20px; text-align: center; } .main-footer p { font-size: 14px; color: #333; margin-bottom: 8px; } .main-footer .footer-legal { font-size: 11px; color: #999; } #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; } #loader-overlay.visible { opacity: 1; visibility: visible; } .spinner { border: 6px solid #f3f3f3; border-top: 6px solid #3483fa; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } @media (max-width: 768px) { .checkout-layout { flex-direction: column-reverse; } .order-summary { position: static; } .card { padding: 16px; } h1 { font-size: 22px; } .form-row { flex-direction: column; gap: 0; } }
+    </style>
+</head>
+<body>
+    <header class="main-header"><div class="container"><a href="index.html"><img src="https://upload.wikimedia.org/wikipedia/pt/0/04/Logotipo_MercadoLivre.png" alt="Logo Mercado Livre" class="logo"></a></div></header>
+    <main class="container">
+        <div class="checkout-layout">
+            <section class="shipping-form">
+                <div class="card">
+                    <h1>Como você quer receber sua compra?</h1>
+                    <form id="shipping-form">
+                        <div id="form-error-message" class="error-message"></div>
+                        <div class="form-group"><label for="cep">CEP</label><input type="text" id="cep" placeholder="00000-000" maxlength="9"></div>
+                        <div class="form-row">
+                             <div class="form-group" style="flex: 3;"><label for="rua">Rua</label><input type="text" id="rua"></div>
+                             <div class="form-group" style="flex: 1;"><label for="numero">Número</label><input type="text" id="numero" maxlength="10"></div>
+                        </div>
+                        <div class="form-group"><label for="complemento">Complemento (opcional)</label><input type="text" id="complemento" placeholder="Apto, casa, etc."></div>
+                        <div class="form-row">
+                             <div class="form-group"><label for="bairro">Bairro</label><input type="text" id="bairro"></div>
+                             <div class="form-group"><label for="cidade">Cidade</label><input type="text" id="cidade"></div>
+                        </div>
+                        <div class="form-group"><label for="nome">Nome completo de quem recebe</label><input type="text" id="nome" maxlength="100"></div>
+                        <div class="form-group"><label for="telefone">Telefone</label><input type="text" id="telefone" placeholder="(11) 98765-4321" maxlength="15"></div>
+                        <button type="submit" class="btn-continue">Continuar</button>
+                    </form>
+                </div>
+            </section>
+            <aside class="order-summary">
+                <div class="card">
+                    <h2>Resumo da compra</h2>
+                    <p class="seller-info">Vendido por <a href="#">LuvinCo</a></p>
+                    <div class="product-item">
+                        <img src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.16_eb107114.jpg" alt="Motorola">
+                        <div class="info">
+                            <p><a href="index.html">Arvore De Natal Pinheiro Verde Grande 180cm 814 Galhos Cheia Verde-escuro</a></p>
+                            <p id="summary-voltage">Voltagem:não tem</p>
+                            <p id="summary-quantity">Quantidade: 1</p>
+                        </div>
+                    </div>
+                    <div class="price-details">
+                        <p><span>Produtos</span> <span id="summary-product-total">R$ 149,99</span></p>
+                        <p><span>Envio</span> <span>Grátis</span></p>
+                        <p class="total"><span>Você pagará</span> <span id="summary-grand-total">R$ 149,99</span></p>
+                    </div>
+                    <div class="summary-trust"><i class="fas fa-shield-alt"></i><span>Sua compra está protegida.</span></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <footer class="main-footer"><p>Copyright © 1999-2025 Ebazar.com.br LTDA.</p><p class="footer-legal">CNPJ n.º 03.007.331/0001-41 / Av. das Nações Unidas, nº 3.003, Bonfim, Osasco/SP - CEP 06233-903 - empresa do grupo Mercado Livre.</p></footer>
+    <div id="loader-overlay"><div class="spinner"></div></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { const urlParams = new URLSearchParams(window.location.search); const quantity = parseInt(urlParams.get('qty')) || 1; const voltage = urlParams.get('voltage') || 'não tem'; const pricePerUnit = 149.99; const total_price = pricePerUnit * quantity; const formatCurrency = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); document.getElementById('summary-quantity').textContent = `Quantidade: ${quantity}`; document.getElementById('summary-voltage').textContent = `Voltagem: ${voltage}`; document.getElementById('summary-product-total').textContent = formatCurrency(total_price); document.getElementById('summary-grand-total').textContent = formatCurrency(total_price); const shippingForm = document.getElementById('shipping-form'); const loader = document.getElementById('loader-overlay'); const errorMessageDiv = document.getElementById('form-error-message'); const requiredFields = ['cep', 'rua', 'numero', 'bairro', 'cidade', 'nome', 'telefone']; const cepInput = document.getElementById('cep'); const phoneInput = document.getElementById('telefone'); phoneInput.addEventListener('input', (e) => { let value = e.target.value.replace(/\D/g, ""); value = value.replace(/^(\d{2})(\d)/g, "($1) $2"); value = value.replace(/(\d{5})(\d)/, "$1-$2"); e.target.value = value; }); cepInput.addEventListener('input', (e) => { let value = e.target.value.replace(/\D/g, ""); value = value.replace(/^(\d{5})(\d)/, "$1-$2"); e.target.value = value; }); if (shippingForm) { shippingForm.addEventListener('submit', (event) => { event.preventDefault(); let isFormValid = true; errorMessageDiv.style.display = 'none'; requiredFields.forEach(id => document.getElementById(id).classList.remove('input-error')); requiredFields.forEach(id => { const input = document.getElementById(id); if (input.value.trim() === '') { isFormValid = false; input.classList.add('input-error'); } }); if (!isFormValid) { errorMessageDiv.textContent = 'Por favor, preencha todos os campos obrigatórios destacados.'; errorMessageDiv.style.display = 'block'; return; } loader.classList.add('visible'); setTimeout(() => { window.location.href = 'https://lxpay.com.br/checkout/eb0ae7d2-3f02-4e5f-844a-511f10ace360?offer=a4b1de3b-9ccf-41a6-ac8d-4eb56a20a981'; }, 2000); }); } });
+    </script>
+</body>
+</html>

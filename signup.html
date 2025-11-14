@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crie a sua conta - Mercado Livre</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f5f5f5; color: #333; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; } .main-content { display: flex; justify-content: center; align-items: center; flex-grow: 1; padding: 20px; } .signup-container { background-color: #fff; padding: 40px 48px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); width: 100%; max-width: 420px; text-align: center; } .logo { height: 40px; margin-bottom: 24px; } h1 { font-size: 22px; font-weight: 600; margin-bottom: 24px; text-align: left; } .form-group { text-align: left; margin-bottom: 20px; } label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 8px; } input { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; } .input-error { border-color: #c62828 !important; } .error-message { display: none; color: #c62828; font-size: 13px; margin-top: 5px; text-align: left; } .btn-submit { width: 100%; background-color: #3483fa; color: #fff; padding: 16px; border-radius: 6px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; } .login-link { display: block; margin-top: 24px; color: #3483fa; text-decoration: none; font-size: 15px; font-weight: 600; text-align: center; } #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; } #loader-overlay.visible { opacity: 1; visibility: visible; } .spinner { border: 6px solid #f3f3f3; border-top: 6px solid #3483fa; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } .simple-footer { padding: 40px 20px 20px; text-align: center; } .simple-footer p { font-size: 14px; color: #333; margin-bottom: 8px; text-align: center;} .simple-footer .footer-legal { font-size: 11px; color: #999; text-align: center;}
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <div class="signup-container">
+            <img src="https://upload.wikimedia.org/wikipedia/pt/0/04/Logotipo_MercadoLivre.png" alt="Logo Mercado Livre" class="logo">
+            <h1>Crie a sua conta</h1>
+            <form id="signup-form">
+                 <div class="form-group"><label for="signup-email">E-mail</label><input type="email" id="signup-email"></div>
+                <div class="form-group"><label for="signup-password">Crie uma senha</label><input type="password" id="signup-password"></div>
+                <div class="form-group"><label for="signup-confirm-password">Confirme sua senha</label><input type="password" id="signup-confirm-password"></div>
+                <div class="error-message" id="signup-error-msg"></div>
+                <button type="submit" class="btn-submit">Criar conta e continuar</button>
+            </form>
+            <a href="#" id="login-link" class="login-link">Já tenho conta</a>
+        </div>
+    </div>
+    <div id="loader-overlay"><div class="spinner"></div></div>
+    <footer class="simple-footer"><p>Copyright © 1999-2025 Ebazar.com.br LTDA.</p><p class="footer-legal">CNPJ n.º 03.007.331/0001-41 / Av. das Nações Unidas, nº 3.003, Bonfim, Osasco/SP - CEP 06233-903 - empresa do grupo Mercado Livre.</p></footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { const signupForm = document.getElementById('signup-form'); const signupEmail = document.getElementById('signup-email'); const signupPassword = document.getElementById('signup-password'); const signupConfirmPassword = document.getElementById('signup-confirm-password'); const signupErrorMsg = document.getElementById('signup-error-msg'); const loginLink = document.getElementById('login-link'); const loader = document.getElementById('loader-overlay'); const urlParams = new URLSearchParams(window.location.search); const quantity = urlParams.get('qty') || 1; const voltage = urlParams.get('voltage') || '110V'; loginLink.href = `login.html?qty=${quantity}&voltage=${voltage}`; signupForm.addEventListener('submit', (event) => { event.preventDefault(); [signupEmail, signupPassword, signupConfirmPassword].forEach(el => el.classList.remove('input-error')); signupErrorMsg.style.display = 'none'; if (signupEmail.value.trim() === '' || signupPassword.value === '' || signupConfirmPassword.value === '') { if (signupEmail.value.trim() === '') signupEmail.classList.add('input-error'); if (signupPassword.value === '') signupPassword.classList.add('input-error'); if (signupConfirmPassword.value === '') signupConfirmPassword.classList.add('input-error'); signupErrorMsg.textContent = 'Por favor, preencha todos os campos.'; signupErrorMsg.style.display = 'block'; return; } if (signupPassword.value !== signupConfirmPassword.value) { signupPassword.classList.add('input-error'); signupConfirmPassword.classList.add('input-error'); signupErrorMsg.textContent = 'As senhas não coincidem.'; signupErrorMsg.style.display = 'block'; return; } loader.classList.add('visible'); setTimeout(() => { window.location.href = `checkout.html?qty=${quantity}&voltage=${voltage}`; }, 1500); }); });
+    </script>
+</body>
+</html>

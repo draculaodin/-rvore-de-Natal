@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revise e confirme sua compra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #ededed; color: #333; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; } .container { max-width: 580px; margin: 40px auto; padding: 0 16px; } .card { background-color: #fff; border-radius: 8px; padding: 32px; } .main-header { text-align: center; margin-bottom: 30px; } .logo { height: 34px; }
+        .stepper { display: flex; justify-content: center; align-items: center; margin-bottom: 32px; font-size: 14px; } .step { display: flex; align-items: center; color: #999; font-weight: 600; } .step.active { color: #3483fa; } .step-icon { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #999; display: flex; justify-content: center; align-items: center; margin-right: 8px; font-size: 12px; } .step.active .step-icon { border-color: #3483fa; background-color: #3483fa; color: #fff; } .step-line { flex-grow: 1; height: 2px; background-color: #ddd; margin: 0 16px; }
+        .order-summary-box { border: 1px solid #ddd; border-radius: 6px; padding: 24px; } .summary-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; } .summary-header h2 { font-size: 18px; font-weight: 600; } .summary-header a { color: #3483fa; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .product-item { display: flex; gap: 15px; align-items: center; } .product-item img { width: 64px; height: 64px; border-radius: 6px; border: 1px solid #eee; } .product-item .info { font-size: 14px; } .product-item .info p { margin: 2px 0; }
+        .shipping-info { margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; } .shipping-info p { font-size: 16px; } .shipping-info .highlight { color: #00a650; font-weight: 600; }
+        .total-section { margin-top: 24px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; }
+        .btn-confirm { width: 100%; background-color: #3483fa; color: #fff; padding: 16px; border-radius: 6px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 32px; } .simple-footer { padding: 40px 20px 20px; text-align: center; } .simple-footer p { font-size: 14px; color: #333; margin-bottom: 8px; } .simple-footer .footer-legal { font-size: 11px; color: #999; } #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; } #loader-overlay.visible { opacity: 1; visibility: visible; } .spinner { border: 6px solid #f3f3f3; border-top: 6px solid #3483fa; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-header"><a href="index.html"><img src="https://upload.wikimedia.org/wikipedia/pt/0/04/Logotipo_MercadoLivre.png" alt="Logo Mercado Livre" class="logo"></a></div>
+        <div class="stepper"><div class="step active"><div class="step-icon">1</div><span>Revisão</span></div><div class="step-line"></div><div class="step"><div class="step-icon">2</div><span>Entrega</span></div><div class="step-line"></div><div class="step"><div class="step-icon">3</div><span>Pagamento</span></div></div>
+        <div class="card">
+            <div class="order-summary-box">
+                <div class="summary-header"><h2>Produto</h2><a href="index.html">Modificar</a></div>
+                <div class="product-item">
+                    <img src="https://rmercadolivree.netlify.app/Imagem%20do%20WhatsApp%20de%202025-10-30%20%C3%A0(s)%2014.16.16_eb107114.jpg" alt="Smartphone Motorola Moto g05 - 128GB 12GB 4GB RAM 8GB Ram">
+                    <div class="info"><p>Arvore De Natal Pinheiro Verde Grande 180cm 814 Galhos Cheia Verde-escuro</p></p></div>
+                </div>
+                <div class="shipping-info"><p>Chegará <span class="highlight">grátis</span> amanhã com Mercado Envios Full.</p></div>
+            </div>
+            <div class="total-section"><span>Você pagará</span><span id="summary-total-price">R$ 149,99</span></div>
+            <button id="confirm-and-continue-btn" class="btn-confirm">Continuar para o login</button>
+        </div>
+    </div>
+    <footer class="simple-footer"><p>Copyright © 1999-2025 Ebazar.com.br LTDA.</p><p class="footer-legal">CNPJ n.º 03.007.331/0001-41 / Av. das Nações Unidas, nº 3.003, Bonfim, Osasco/SP - CEP 06233-903 - empresa do grupo Mercado Livre.</p></footer>
+    <div id="loader-overlay"><div class="spinner"></div></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { const loader = document.getElementById('loader-overlay'); const confirmButton = document.getElementById('confirm-and-continue-btn'); const urlParams = new URLSearchParams(window.location.search); const quantity = parseInt(urlParams.get('qty')) || 1; const voltage = urlParams.get('voltage') || 'Bivolt'; const pricePerUnit = 149.99; const totalPrice = pricePerUnit * quantity; const formatCurrency = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); document.getElementById('summary-quantity').textContent = `Quantidade: ${quantity}`; document.getElementById('summary-voltage').textContent = `Voltagem: ${voltage}`; document.getElementById('summary-total-price').textContent = formatCurrency(totalPrice); confirmButton.addEventListener('click', (event) => { event.preventDefault(); loader.classList.add('visible'); setTimeout(() => { window.location.href = `login.html?qty=${quantity}&voltage=${voltage}`; }, 1500); }); });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revise e confirme sua compra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #ededed; color: #333; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; } .container { max-width: 580px; margin: 40px auto; padding: 0 16px; } .card { background-color: #fff; border-radius: 8px; padding: 32px; } .main-header { text-align: center; margin-bottom: 30px; } .logo { height: 34px; }
+        .stepper { display: flex; justify-content: center; align-items: center; margin-bottom: 32px; font-size: 14px; } .step { display: flex; align-items: center; color: #999; font-weight: 600; } .step.active { color: #3483fa; } .step-icon { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #999; display: flex; justify-content: center; align-items: center; margin-right: 8px; font-size: 12px; } .step.active .step-icon { border-color: #3483fa; background-color: #3483fa; color: #fff; } .step-line { flex-grow: 1; height: 2px; background-color: #ddd; margin: 0 16px; }
+        .order-summary-box { border: 1px solid #ddd; border-radius: 6px; padding: 24px; } .summary-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; } .summary-header h2 { font-size: 18px; font-weight: 600; } .summary-header a { color: #3483fa; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .product-item { display: flex; gap: 15px; align-items: center; } .product-item img { width: 64px; height: 64px; border-radius: 6px; border: 1px solid #eee; } .product-item .info { font-size: 14px; } .product-item .info p { margin: 2px 0; }
+        .shipping-info { margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; } .shipping-info p { font-size: 16px; } .shipping-info .highlight { color: #00a650; font-weight: 600; }
+        .total-section { margin-top: 24px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; }
+        .btn-confirm { width: 100%; background-color: #3483fa; color: #fff; padding: 16px; border-radius: 6px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 32px; } .simple-footer { padding: 40px 20px 20px; text-align: center; } .simple-footer p { font-size: 14px; color: #333; margin-bottom: 8px; } .simple-footer .footer-legal { font-size: 11px; color: #999; } #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; } #loader-overlay.visible { opacity: 1; visibility: visible; } .spinner { border: 6px solid #f3f3f3; border-top: 6px solid #3483fa; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-header"><a href="index.html"><img src="https://upload.wikimedia.org/wikipedia/pt/0/04/Logotipo_MercadoLivre.png" alt="Logo Mercado Livre" class="logo"></a></div>
+        <div class="stepper"><div class="step active"><div class="step-icon">1</div><span>Revisão</span></div><div class="step-line"></div><div class="step"><div class="step-icon">2</div><span>Entrega</span></div><div class="step-line"></div><div class="step"><div class="step-icon">3</div><span>Pagamento</span></div></div>
+        <div class="card">
+            <div class="order-summary-box">
+                <div class="summary-header"><h2>Produto</h2><a href="index.html">Modificar</a></div>
+                <div class="product-item">
+                    <img src="https://imgs.casasbahia.com.br/1570752524/1xg.jpg?imwidth=500" alt="Smartphone Motorola Moto g05 - 128GB 12GB 4GB RAM 8GB Ram">
+                    <div class="info"><p>Smartphone Motorola Moto G05 128GB 4GB RAM</p><p id="summary-voltage">Voltagem: Bivolt</p><p id="summary-quantity">Quantidade: 1</p></div>
+                </div>
+                <div class="shipping-info"><p>Chegará <span class="highlight">grátis</span> amanhã com Mercado Envios Full.</p></div>
+            </div>
+            <div class="total-section"><span>Você pagará</span><span id="summary-total-price">R$ 149,99</span></div>
+            <button id="confirm-and-continue-btn" class="btn-confirm">Continuar para o login</button>
+        </div>
+    </div>
+    <footer class="simple-footer"><p>Copyright © 1999-2025 Ebazar.com.br LTDA.</p><p class="footer-legal">CNPJ n.º 03.007.331/0001-41 / Av. das Nações Unidas, nº 3.003, Bonfim, Osasco/SP - CEP 06233-903 - empresa do grupo Mercado Livre.</p></footer>
+    <div id="loader-overlay"><div class="spinner"></div></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { const loader = document.getElementById('loader-overlay'); const confirmButton = document.getElementById('confirm-and-continue-btn'); const urlParams = new URLSearchParams(window.location.search); const quantity = parseInt(urlParams.get('qty')) || 1; const voltage = urlParams.get('voltage') || 'Bivolt'; const pricePerUnit = 149.99; const totalPrice = pricePerUnit * quantity; const formatCurrency = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); document.getElementById('summary-quantity').textContent = `Quantidade: ${quantity}`; document.getElementById('summary-voltage').textContent = `Voltagem: ${voltage}`; document.getElementById('summary-total-price').textContent = formatCurrency(totalPrice); confirmButton.addEventListener('click', (event) => { event.preventDefault(); loader.classList.add('visible'); setTimeout(() => { window.location.href = `login.html?qty=${quantity}&voltage=${voltage}`; }, 1500); }); });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revise e confirme sua compra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #ededed; color: #333; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; } .container { max-width: 580px; margin: 40px auto; padding: 0 16px; } .card { background-color: #fff; border-radius: 8px; padding: 32px; } .main-header { text-align: center; margin-bottom: 30px; } .logo { height: 34px; }
+        .stepper { display: flex; justify-content: center; align-items: center; margin-bottom: 32px; font-size: 14px; } .step { display: flex; align-items: center; color: #999; font-weight: 600; } .step.active { color: #3483fa; } .step-icon { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #999; display: flex; justify-content: center; align-items: center; margin-right: 8px; font-size: 12px; } .step.active .step-icon { border-color: #3483fa; background-color: #3483fa; color: #fff; } .step-line { flex-grow: 1; height: 2px; background-color: #ddd; margin: 0 16px; }
+        .order-summary-box { border: 1px solid #ddd; border-radius: 6px; padding: 24px; } .summary-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; } .summary-header h2 { font-size: 18px; font-weight: 600; } .summary-header a { color: #3483fa; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .product-item { display: flex; gap: 15px; align-items: center; } .product-item img { width: 64px; height: 64px; border-radius: 6px; border: 1px solid #eee; } .product-item .info { font-size: 14px; } .product-item .info p { margin: 2px 0; }
+        .shipping-info { margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; } .shipping-info p { font-size: 16px; } .shipping-info .highlight { color: #00a650; font-weight: 600; }
+        .total-section { margin-top: 24px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; }
+        .btn-confirm { width: 100%; background-color: #3483fa; color: #fff; padding: 16px; border-radius: 6px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 32px; } .simple-footer { padding: 40px 20px 20px; text-align: center; } .simple-footer p { font-size: 14px; color: #333; margin-bottom: 8px; } .simple-footer .footer-legal { font-size: 11px; color: #999; } #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; } #loader-overlay.visible { opacity: 1; visibility: visible; } .spinner { border: 6px solid #f3f3f3; border-top: 6px solid #3483fa; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-header"><a href="index.html"><img src="https://upload.wikimedia.org/wikipedia/pt/0/04/Logotipo_MercadoLivre.png" alt="Logo Mercado Livre" class="logo"></a></div>
+        <div class="stepper"><div class="step active"><div class="step-icon">1</div><span>Revisão</span></div><div class="step-line"></div><div class="step"><div class="step-icon">2</div><span>Entrega</span></div><div class="step-line"></div><div class="step"><div class="step-icon">3</div><span>Pagamento</span></div></div>
+        <div class="card">
+            <div class="order-summary-box">
+                <div class="summary-header"><h2>Produto</h2><a href="index.html">Modificar</a></div>
+                <div class="product-item">
+                    <img src="https://imgs.casasbahia.com.br/1570752524/1xg.jpg?imwidth=500" alt="Smartphone Motorola Moto g05 - 128GB 12GB 4GB RAM 8GB Ram">
+                    <div class="info"><p>Smartphone Motorola Moto G05 128GB 4GB RAM</p><p id="summary-voltage">Voltagem: Bivolt</p><p id="summary-quantity">Quantidade: 1</p></div>
+                </div>
+                <div class="shipping-info"><p>Chegará <span class="highlight">grátis</span> amanhã com Mercado Envios Full.</p></div>
+            </div>
+            <div class="total-section"><span>Você pagará</span><span id="summary-total-price">R$ 149,99</span></div>
+            <button id="confirm-and-continue-btn" class="btn-confirm">Continuar para o login</button>
+        </div>
+    </div>
+    <footer class="simple-footer"><p>Copyright © 1999-2025 Ebazar.com.br LTDA.</p><p class="footer-legal">CNPJ n.º 03.007.331/0001-41 / Av. das Nações Unidas, nº 3.003, Bonfim, Osasco/SP - CEP 06233-903 - empresa do grupo Mercado Livre.</p></footer>
+    <div id="loader-overlay"><div class="spinner"></div></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { const loader = document.getElementById('loader-overlay'); const confirmButton = document.getElementById('confirm-and-continue-btn'); const urlParams = new URLSearchParams(window.location.search); const quantity = parseInt(urlParams.get('qty')) || 1; const voltage = urlParams.get('voltage') || 'Bivolt'; const pricePerUnit = 149.99; const totalPrice = pricePerUnit * quantity; const formatCurrency = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); document.getElementById('summary-quantity').textContent = `Quantidade: ${quantity}`; document.getElementById('summary-voltage').textContent = `Voltagem: ${voltage}`; document.getElementById('summary-total-price').textContent = formatCurrency(totalPrice); confirmButton.addEventListener('click', (event) => { event.preventDefault(); loader.classList.add('visible'); setTimeout(() => { window.location.href = `login.html?qty=${quantity}&voltage=${voltage}`; }, 1500); }); });
+    </script>
+</body>
+</html>
